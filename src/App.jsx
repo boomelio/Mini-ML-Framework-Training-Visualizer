@@ -8,24 +8,27 @@ import EpochLog from './components/EpochLog'
 import DigitCanvas from './components/DigitCanvas'
 import PredictionBars from './components/PredictionBars'
 import { SocketProvider } from './context/SocketContext'
+import { TrainingProvider } from './hooks/useTraining'
 import './App.css'
 
 export default function App() {
   return (
     <SocketProvider>
-      <main className="dashboard-shell">
-        <Header />
-        <section className="dashboard-grid">
-          <LossChart />
-          <WeightHeatmap />
-          <ActivationViewer />
-          <NetworkTopology />
-          <ControlPanel />
-          <EpochLog />
-          <DigitCanvas />
-          <PredictionBars />
-        </section>
-      </main>
+      <TrainingProvider>
+        <main className="dashboard-shell">
+          <Header />
+          <section className="dashboard-grid">
+            <LossChart />
+            <WeightHeatmap />
+            <ActivationViewer />
+            <NetworkTopology />
+            <ControlPanel />
+            <EpochLog />
+            <DigitCanvas />
+            <PredictionBars />
+          </section>
+        </main>
+      </TrainingProvider>
     </SocketProvider>
   )
 }

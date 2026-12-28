@@ -64,3 +64,208 @@ button {
     grid-column: span 1;
   }
 }
+
+/* ---- panels wired to the bridge ---------------------------------------- */
+
+.panel-note {
+  font-size: 0.78rem;
+  color: #555;
+  margin: 6px 0 0;
+}
+
+.panel-empty {
+  color: #777;
+  font-style: italic;
+  padding: 12px 0;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.button-row button {
+  margin-right: 0;
+}
+
+button.is-active {
+  background: #222;
+  color: #fff;
+  border-color: #222;
+}
+
+.heatmap-canvas {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  border: 1px solid #999;
+  image-rendering: pixelated;
+}
+
+.heatmap-canvas.is-tall {
+  width: auto;
+  height: 240px;
+  max-width: none;
+  aspect-ratio: auto;
+}
+
+.activation-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 110px;
+  padding: 4px;
+  border: 1px solid #999;
+  background: #fafafa;
+}
+
+.activation-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  background: #2a7f6f;
+  border-radius: 1px 1px 0 0;
+}
+
+.prediction-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.prediction-list li {
+  display: grid;
+  grid-template-columns: 14px 1fr 52px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.prediction-digit {
+  font-variant-numeric: tabular-nums;
+  color: #333;
+}
+
+.prediction-track {
+  display: block;
+  height: 12px;
+  background: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.prediction-fill {
+  display: block;
+  height: 100%;
+  background: #9bb;
+}
+
+.prediction-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #555;
+}
+
+.prediction-list li.is-predicted .prediction-fill {
+  background: #2a7f6f;
+}
+
+.prediction-list li.is-predicted .prediction-digit,
+.prediction-list li.is-predicted .prediction-value {
+  font-weight: 700;
+  color: #111;
+}
+
+.topology {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.topology-step {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.topology-arrow {
+  color: #999;
+  padding-bottom: 40px;
+}
+
+.layer {
+  text-align: center;
+  min-width: 84px;
+}
+
+.layer-name {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #666;
+}
+
+.layer-dots {
+  display: grid;
+  grid-template-columns: repeat(8, 6px);
+  gap: 2px;
+  justify-content: center;
+}
+
+.layer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2a7f6f;
+}
+
+.layer-block {
+  border: 1px dashed #999;
+  padding: 10px 6px;
+  font-size: 0.85rem;
+  color: #444;
+  background: #f6f6f6;
+}
+
+.layer-size {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: #555;
+  font-variant-numeric: tabular-nums;
+}
+
+.digit-canvas {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1;
+  border: 1px solid #999;
+  background: #fff;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.control-field {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+.control-field output {
+  font-variant-numeric: tabular-nums;
+  color: #444;
+}
+
+.control-field input[type='number'] {
+  width: 100%;
+}
